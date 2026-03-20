@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+<head>
+    <title>Специфика верстки email-рассылок - Marketing integrations - Emerging Travel Group</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=EDGE,chrome=IE7">
+    <meta charset="UTF-8">
+    <style>.ia-fixed-sidebar, .ia-splitter-left {
+        width: 285px;
+    }
+    .theme-default .ia-splitter #main {
+        margin-left: 285px;
+    }
+    .ia-fixed-sidebar {
+        visibility: hidden;
+    }
+    </style>
+</head>
+<body id="com-atlassian-confluence" class="theme-default  aui-layout aui-theme-default">
+<div id="page">
+    <div id="full-height-container">
+        <div class="ia-splitter">
+            <main role="main" id="main" class=" aui-page-panel clearfix">
+                <div id="main-header">
+                    <div id="title-heading" class="pagetitle with-breadcrumbs">
+                        <h1 id="title-text" class="with-breadcrumbs">
+                            Специфика верстки email-рассылок/a>
+                        </h1>
+                    </div>
+                </div>
+                <!-- \#main-header -->
+                <div id="content" class="page view">
+                    <div id="action-messages">
+                    </div>
+                    <script type="text/x-template" title="searchResultsGrid">
+                        <table class="aui">
+                            <thead>
+                            <tr class="header">
+                                <th class="search-result-title">Заголовок Страницы</th>
+                                <th class="search-result-space">Пространство</th>
+                                <th class="search-result-date">Обновлено</th>
+                            </tr>
+                            </thead>
+                        </table>
+                    </script>
+                    <script type="text/x-template" title="searchResultsGridCount">
+                        <p class="search-result-count">{0}</p>
+                    </script>
+                    <script type="text/x-template" title="searchResultsGridRow">
+                        <tr class="search-result">
+                            <td class="search-result-title"><a href="{1}" class="content-type-{2}"><span>{0}</span></a>
+                            </td>
+                            <td class="search-result-space"><a class="space" href="/display/{4}/" title="{3}">{3}</a>
+                            </td>
+                            <td class="search-result-date"><span class="date" title="{6}">{5}</span></td>
+                        </tr>
+                    </script>
+                    <div id="main-content" class="wiki-content">
+                        <h2 id="id-Спецификаверсткиemailрассылок-Введение">Введение</h2>
+                        <p><span>Email-рассылка состоит из нескольких основных элементов:</span></p>
+                        <ol>
+                            <li><span><em>Отправитель:</em> Это название компании или человека, от которого отправляется письмо. Чаще всего это указывается слева вверху письма.</span>
+                            </li>
+                            <li><span><em>Тема письма: </em>Краткое описание содержания письма, которое видно в списке писем у получателя.</span>
+                            </li>
+                            <li><span><em>Прехедер:</em> Это дополнительная информация, которая предваряет само письмо и может содержать дополнительные данные, такие как пункты меню, ссылки на веб-версию письма и прочее. Для корректного отображения прехедера важно правильно настроить стили и скрыть ненужный текст.</span>
+                            </li>
+                            <li><span><em>Тело письма</em>: Основное содержание письма.</span></li>
+                        </ol>
+                        <p><strong>Пример:</strong></p>
+                        <p><strong><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img
+                                class="confluence-embedded-image" draggable="false" width="800"
+                                src="1.png"><span
+                                class='confluence-embedded-image-title' aria-hidden='true' style='width: 800px;'>Отправитель, тема письма и прехедер</span></span></strong>
+                        </p>
+                        <p><strong><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img
+                                class="confluence-embedded-image" draggable="false" width="800"
+                                src="2.png"
+                                alt="" aria-label="Тело письма"><span class='confluence-embedded-image-title'
+                                                                      aria-hidden='true' style='width: 800px;'>Тело письма</span></span></strong>
+                        </p>
+                        <p><span>При верстке email-писем необходимо учитывать кроссплатформенность, так как разные почтовые клиенты могут по-разному интерпретировать HTML и CSS код. В связи с этим, табличная верстка и инлайн стили являются наиболее универсальными и надежными способами верстки писем. <br/></span>
+                        </p>
+                        <p>
+                            <span>Некоторые почтовые клиенты могут проигнорировать определенные CSS свойства, такие как <code>margin</code>, <code>position </code>и другие. Поэтому перед применением конкретных стилей, важно проверить их поддержку на специализированных ресурсах, например, на </span><a
+                                href="https://www.caniemail.com/" class="external-link"
+                                rel="nofollow"><span>caniemail</span></a><span>.</span>
+                        </p>
+                        <h2 id="id-Спецификаверсткиemailрассылок-Табличнаяверстка,сеткаивыборподходакверсткеemail-писем">
+                            Табличная верстка, сетка и выбор подхода к верстке email-писем
+                        </h2>
+                        <p><span><strong>Табличная верстка </strong>- это способ организации структуры и компоновки содержимого страницы с использованием элементов <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code> для создания сетки. В данном случае применяются таблицы вместо блочных элементов <code>&lt;div&gt;</code> для размещения контента на странице. При этом в некоторых случаях мы можем использовать <code>&lt;div&gt;</code>, например при построении адаптивной сетки сменив модель на строчно-блочную, но тогда необходимо написать отдельную конструкцию для Outlook, заключив код в специальные условные комментарии.</span>
+                        </p>
+                        <p><span>Мы в основном используем два подхода к верстке писем: Comparing Scalable и Hybrid Email Design.</span>
+                        </p>
+                        <p><span><strong>Hybrid Email Design</strong> - это метод, который позволяет адаптировать верстку к различным размерам устройств без использования медиазапросов. Поскольку некоторые почтовые клиенты не поддерживают или игнорируют медиазапросы, гибридный подход помогает обеспечить удобство просмотра письма на мобильных устройствах. Всегда есть возможность добавить медиазапросы для клиентов, которые их поддерживают. Однако, иногда применение гибридного дизайна может оказаться нецелесообразным из-за сложного дизайна письма. В таких случаях имеет смысл переходить к методу &quot;Comparing Scalable&quot;. <br/></span>
+                        </p>
+                        <p><span><strong>Comparing Scalable</strong> - данный подход позволяет сохранить первоначальную концепцию дизайна письма и гарантировать корректное отображение верстки на различных почтовых клиентах путем автоматического масштабирования содержимого под размер экрана мобильного устройства.</span>
+                        </p>
+                        <p><span>В блоге Litmus есть <a style="text-decoration: inherit;"
+                                                        href="https://www.litmus.com/blog/understanding-responsive-and-hybrid-email-design"
+                                                        class="external-link" rel="nofollow"><span
+                                class="link-annotation-unknown-block-id-199515237">подробная статья</span></a> про гибридный подход, там-же можно ознакомиться со <a
+                                href="https://www.litmus.com/blog/defining-and-understanding-mobile-email-approaches/"
+                                class="external-link" rel="nofollow">статьей</a> о других подходах.</span></p>
+                        <h3 id="id-Спецификаверсткиemailрассылок-Примербазовойразметки:"><span
+                                style="color: rgb(23,43,77);">Пример базовой разметки:</span></h3>
+                        <div class="code panel pdl conf-macro output-block" style="border-width: 1px;"
+                             data-hasbody="true" data-macro-name="code">
+                            <div class="codeContent panelContent pdl">
+                              <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: python; gutter: false; theme: Confluence"
+                                   data-theme="Confluence">&lt;!DOCTYPE html&gt;
+&lt;html
+  lang=&quot;en&quot;
+  xmlns=&quot;http://www.w3.org/1999/xhtml&quot;
+  xmlns:v=&quot;urn:schemas-microsoft-com:vml&quot;
+  xmlns:o=&quot;urn:schemas-microsoft-com:office:office&quot;
+&gt; &lt;!-- Атрибуты включающие поддержку пространства имен XML (xmlns), языка разметки VML (xmlns:v) и Microsoft Office (xmlns:o) --&gt;
+
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;x-apple-disable-message-reformatting&quot;&gt; &lt;!-- Полностью отключает автомасштабирование в iOS 10 Mail --&gt;
+    &lt;meta name=&quot;format-detection&quot; content=&quot;telephone=no,address=no,email=no,date=no,url=no&quot;&gt; &lt;!-- Запрещает iOS автоматически связывать определенные текстовые строки --&gt;
+
+    &lt;title&gt;&lt;/title&gt;
+
+    &lt;!-- Помогает фоновым изображениям в 72ppi Outlook отображаться в правильном размере --&gt;
+    &lt;!--[if mso]&gt;
+    &lt;xml&gt;
+      &lt;o:OfficeDocumentSettings&gt;
+        &lt;o:PixelsPerInch&gt;96&lt;/o:PixelsPerInch&gt;
+      &lt;/o:OfficeDocumentSettings&gt;
+    &lt;/xml&gt;
+    &lt;![endif]--&gt;
+
+    &lt;!-- Web Font / @font-face : BEGIN --&gt;
+    &lt;!-- Когда требуется подключить кастомный шрифт --&gt;
+
+    &lt;!-- Для Outlook нет возможности подключить кастомные шрифты и по умолчанию он будет использовать Times New Roman. Поэтому мы принудительно устанавливаем резервный шрифт --&gt;
+    &lt;!--[if mso]&gt;
+      &lt;style&gt;
+        * {
+          font-family: sans-serif !important;
+        }
+      &lt;/style&gt;
+    &lt;![endif]--&gt;
+
+    &lt;!-- Для того чтобы избежать поломку резервных шрифтов в Outlook 2016 и версиях ниже, скрываем подключение шрифта с помощью условного комментария --&gt;
+    &lt;!--[if !mso]&gt;&lt;!--&gt;
+    &lt;link href=&quot;https://fonts.googleapis.com/css?family=Roboto:400,700&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
+    &lt;!--&lt;![endif]--&gt;
+
+    &lt;!-- Web Font / @font-face : END --&gt;
+
+    &lt;!-- CSS Reset : BEGIN --&gt;
+    &lt;style&gt;
+      /* Убирает отступы вокруг письма, добавляемые некоторыми почтовыми клиентами */
+      html,
+      body {
+        margin: 0 auto !important;
+        padding: 0 !important;
+        height: 100% !important;
+        width: 100% !important;
+      }
+
+      /* Запрещает почтовым клиентам изменять размер мелкого текста */
+      * {
+        -ms-text-size-adjust: 100%;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      /* Принуждает почтовые клиенты Samsung Android использовать весь вьюпорт */
+      #MessageViewBody, #MessageWebViewDiv{
+        width: 100% !important;
+      }
+
+      /* Отключает в Outlook добавления дополнительных отступов в таблицах */
+      table,
+      td {
+        mso-table-lspace: 0pt !important;
+        mso-table-rspace: 0pt !important;
+      }
+
+      /* Чинит webkit padding */
+      table {
+        border-spacing: 0 !important;
+        border-collapse: collapse;
+      }
+
+      /* Убирает подчеркивание ссылок в почте Windows 10 */
+      a {
+        text-decoration: none;
+      }
+
+      /* Убирает стили у автоматически преобразованного текст в ссылки */
+      a[x-apple-data-detectors=&quot;true&quot;],  /* iOS */
+      .unstyle-auto-detected-links a,
+      .aBn {
+        border-bottom: 0 !important;
+        cursor: default !important;
+        color: inherit !important;
+        text-decoration: none !important;
+        font-size: inherit !important;
+        font-family: inherit !important;
+        font-weight: inherit !important;
+        line-height: inherit !important;
+      }
+
+      /* Запрещает Gmail изменять цвет в цепочках сообщений */
+      .im {
+        color: inherit !important;
+      }
+
+      /* Предотвращает отображение кнопки загрузки в Gmail на изображениях без ссылок */
+      .a6S {
+        display: none !important;
+        opacity: 0.01 !important;
+      }
+
+      /* Если вышеописанное не работает, добавьте класс .g-img к изображению */
+      img.g-img + div {
+        display: none !important;
+      }
+
+      /* Способ зафиксировать размер вьюпорта */
+      /* iPhone 4, 4S, 5, 5S, 5C, and 5SE */
+      @media only screen and (min-device-width: 320px) and (max-device-width: 374px) {
+        u ~ div .email-container {
+          min-width: 320px !important;
+        }
+      }
+      /* iPhone 6, 6S, 7, 8, and X */
+      @media only screen and (min-device-width: 375px) and (max-device-width: 413px) {
+        u ~ div .email-container {
+          min-width: 375px !important;
+        }
+      }
+      /* iPhone 6+, 7+, and 8+ */
+      @media only screen and (min-device-width: 414px) {
+        u ~ div .email-container {
+          min-width: 414px !important;
+        }
+      }
+    &lt;/style&gt;
+    &lt;!-- CSS Reset : END --&gt;
+  &lt;/head&gt;
+
+  &lt;!--
+    Цвет фона подложки письма (#222222) задается в двух местах:
+    1. тег body: для большинства почтовых клиентов
+    2. mso условный: для Desktop Outlook
+  --&gt;
+  &lt;body width=&quot;100%&quot; style=&quot;margin: 0; padding: 0; mso-line-height-rule: exactly; background-color: #222222;&quot;&gt;
+    &lt;table width=&quot;100%&quot; lang=&quot;en&quot; dir=&quot;ltr&quot; bgcolor=&quot;#222222&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; style=&quot;width: 100%&quot;&gt;
+      &lt;tr&gt;
+        &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+
+          &lt;!-- Visually Hidden Preheader Text : BEGIN --&gt;
+          &lt;div style=&quot;max-height:0; overflow:hidden; mso-hide:all;&quot; aria-hidden=&quot;true&quot;&gt;
+            (Необязательно) Этот текст будет отображаться в предварительном просмотре входящих сообщений, но не в теле письма. Он может быть использован для дополнения темы письма или даже для краткого изложения его содержания.
+          &lt;/div&gt;
+          &lt;!-- Visually Hidden Preheader Text : END --&gt;
+
+          &lt;!-- Создает пустое пространство после текста прехедера для предотвращения отображения текста из тела письма --&gt;
+          &lt;!-- Preview Text Spacing Hack : BEGIN --&gt;
+          &lt;div style=&quot;display: none; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all; font-family: sans-serif;&quot;&gt;
+            ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+          &lt;/div&gt;
+          &lt;!-- Preview Text Spacing Hack : END --&gt;
+
+          &lt;!--
+            Устанавливает ширину письма. Определяется в двух местах:
+            1. max-width для всех клиентов, кроме Desktop Outlook
+            2. теги в условных комментриях для MSO для Desktop Outlook
+          --&gt;
+          &lt;div class=&quot;email-container&quot; style=&quot;max-width: 680px; margin: 0 auto;&quot;&gt;
+            &lt;!--[if mso]&gt;
+            &lt;table align=&quot;center&quot; role=&quot;presentation&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; width=&quot;680&quot;&gt;&lt;tr&gt;&lt;td&gt;
+            &lt;![endif]--&gt;
+
+            &lt;!-- Email Body : BEGIN --&gt;
+            &lt;table role=&quot;presentation&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; width=&quot;100%&quot;&gt;
+              &lt;tr&gt;
+                &lt;td align=&quot;center&quot; style=&quot;padding: 20px 0;&quot;&gt;
+                  &lt;!-- header --&gt;
+                  &lt;!-- main --&gt;
+                  &lt;!-- footer --&gt;
+                &lt;/td&gt;
+              &lt;/tr&gt;
+            &lt;/table&gt;
+            &lt;!-- Email Body : BEGIN --&gt;
+
+            &lt;!--[if mso]&gt;
+            &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+            &lt;![endif]--&gt;
+          &lt;/div&gt;
+
+        &lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/table&gt;
+
+  &lt;/body&gt;
+&lt;/html&gt;
+
+</pre>
+                            </div>
+                        </div>
+                        <h3 id="id-Спецификаверсткиemailрассылок-ПримерпостроениядвухколоночнойсеткиивспомогательныекомментариядляOutlook:">
+                            <span style="color: rgb(23,43,77);">Пример построения двухколоночной сетки и вспомогательные комментария для Outlook:</span>
+                        </h3>
+                        <p><span
+                                style="color: rgb(23,43,77);">Сетки строятся при помощи <code>display: inline-block;</code> и ограничением ширины при помощи <code>max-width</code>. Такой способ имеет много плюсов и заставляет элементы складываться друг под друга на моб.разрешении и добавляет адаптив даже для почтовых клиентов, которые не поддерживают медиа-запросы:</span>
+                        </p>
+                        <div class="table-wrap">
+                            <table class="wrapped confluenceTable">
+                                <colgroup>
+                                    <col/>
+                                    <col/>
+                                </colgroup>
+                                <tbody>
+                                <tr>
+                                    <th scope="col" class="confluenceTh">
+                                        <div class="content-wrapper">
+                                            <p><span
+                                                    class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img
+                                                    class="confluence-embedded-image" draggable="false" width="457"
+                                                    src="3.png">
+                                             <span class='confluence-embedded-image-title'
+                                                   aria-hidden='true' style='width: 457px;'>desktop</span></span>
+                                            </p>
+                                        </div>
+                                    </th>
+                                    <th scope="col" class="confluenceTh">
+                                        <div class="content-wrapper">
+                                            <p><span
+                                                    class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img
+                                                    class="confluence-embedded-image confluence-thumbnail" draggable="false"
+                                                    height="250"
+                                                    src="4.png"><span class='confluence-embedded-image-title'
+                                                                      aria-hidden='true'>mobile</span></span></p>
+                                        </div>
+                                    </th>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="code panel pdl conf-macro output-block" style="border-width: 1px;"
+                             data-hasbody="true" data-macro-name="code">
+                            <div class="codeContent panelContent pdl">
+                              <pre class="syntaxhighlighter-pre" data-syntaxhighlighter-params="brush: python; gutter: false; theme: Confluence"
+                                   data-theme="Confluence">&lt;!--
+  1. в card-payments__wrapper: удаляются лишние отступы для строчно-блочных элементов
+  2. в .stack-column: устанавливается строчно-блочная модель поведения, задается ширина
+  3. div оборачивается в условные комментарии для Desktop Outlook. В Outlook не поддерживаются свойства display, max-width, а также тег div
+--&gt;
+
+&lt;table class=&quot;card-payments&quot; width=&quot;100%&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width: 100%;&quot;&gt;
+  &lt;tr&gt;
+    &lt;td class=&quot;card-payments__wrapper&quot; align=&quot;center&quot; style=&quot;padding: 25px 5px; font-size: 0;&quot;&gt;
+
+      &lt;!--[if mso]&gt;
+      &lt;table align=&quot;center&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;&gt;&lt;tr&gt;&lt;td width=&quot;236&quot; valign=&quot;middle&quot; style=&quot;width: 236px;&quot;&gt;
+      &lt;![endif]--&gt;
+      &lt;div class=&quot;stack-column&quot; style=&quot;display: inline-block; vertical-align: middle; width: 100%; max-width: 236px;&quot;&gt;
+        &lt;table width=&quot;100%&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width: 100%; border-radius: 16px;&quot;&gt;
+          &lt;tr&gt;
+            &lt;td align=&quot;center&quot; style=&quot;padding: 15px;&quot;&gt;
+              &lt;a href=&quot;https://www.ratehawk.com&quot; target=&quot;_blank&quot; rel=&quot;nofollow noopener&quot; style=&quot;text-decoration: none;&quot;&gt;
+                &lt;img src=&quot;https://storage-ng-email.s3.amazonaws.com/rh-activation-boost-ab/card.png&quot; width=&quot;206&quot; height=&quot;206&quot; alt=&quot;&quot; style=&quot;font-family: sans-serif; font-weight: 400; font-size: 18px; line-height: 23px; vertical-align: top; border: 0; height: auto;&quot;&gt;
+              &lt;/a&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+
+      &lt;!--[if mso]&gt;&lt;/td&gt;&lt;td width=&quot;324&quot; valign=&quot;middle&quot; style=&quot;width: 324px;&quot;&gt;&lt;![endif]--&gt;
+
+      &lt;div class=&quot;stack-column&quot; style=&quot;display: inline-block; vertical-align: middle; width: 100%; max-width: 324px;&quot;&gt;
+        &lt;table width=&quot;100%&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width: 100%; border-radius: 16px;&quot;&gt;
+          &lt;tr&gt;
+            &lt;td align=&quot;left&quot; style=&quot;color: #ffffff; font-family: 'Verdana', sans-serif; font-weight: 400; font-size: 16px; line-height: 22px;padding: 15px;&quot;&gt;
+              &lt;h2 style=&quot;color: #fedd00; font-family: 'Verdana', sans-serif; font-weight: 700; margin: 0 0 20px; font-size: 26px; line-height: 28px;&quot;&gt;
+                Did you know you can pay by card?
+              &lt;/h2&gt;
+              &lt;p style=&quot;margin: 0 0 20px;&quot;&gt;
+                Your card payments are ready to roll, with special rates just for you &mdash; and that&rsquo;s just one of many payment options on RateHawk
+              &lt;/p&gt;
+
+              &lt;table cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; bgcolor=&quot;#FEDD00&quot;&gt;
+                &lt;tr&gt;
+                  &lt;td align=&quot;center&quot;&gt;
+                    &lt;!--[if mso]&gt;&lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;&gt;&lt;tr&gt;&lt;td style=&quot;padding: 16px 24px;&quot;&gt;&lt;![endif]--&gt;
+                    &lt;a href=&quot;https://www.ratehawk.com&quot; target=&quot;_blank&quot; style=&quot;font-family: 'Verdana', sans-serif; color: #000000; font-size: 18px; font-weight: 700; line-height: 20px; display: block; padding: 16px 24px; text-decoration: none; text-transform: uppercase;&quot;&gt;See payment options&lt;/a&gt;
+                    &lt;!--[if mso]&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;![endif]--&gt;
+                  &lt;/td&gt;
+                &lt;/tr&gt;
+              &lt;/table&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+      &lt;!--[if mso]&gt;
+      &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+      &lt;![endif]--&gt;
+
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+
+</pre>
+                            </div>
+                        </div>
+                        <h2 id="id-Спецификаверсткиemailрассылок-Общаяспецификатабличнойверстки">Общая специфика
+                            табличной верстки
+                        </h2>
+                        <ul>
+                            <li>Для верстки мы применяем таблицы и инлайновые стили. Можно также использовать классы, но
+                                в этом случае необходимо прогнать через инлайнер.
+                            </li>
+                            <li>Тег <code>&lt;style&gt;</code> в блоке <code>&lt;head&gt;</code> можно использовать,
+                                однако некоторые почтовые клиенты могут его обрезать, поэтому безопаснее всегда
+                                использовать инлайновые стили.
+                            </li>
+                            <li>Использование инлайновых стилей означает, что некоторые элементы, такие как
+                                медиазапросы, псевдоклассы и т.п., могут потеряться вместе с тегом
+                                <code>&lt;style&gt;</code> в <code>&lt;head&gt;</code> из-за ограниченной поддержки.
+                            </li>
+                            <li>Не стоит полагаться на использование тегов <code>&lt;style&gt;</code> в блоке <code>&lt;head&gt;</code>,
+                                поскольку они могут быть обрезаны некоторыми почтовыми клиентами. Также не забывайте
+                                использовать <code>!important</code>, чтобы переопределить инлайновые стили при
+                                использовании тега <code>&lt;style&gt;</code>.
+                            </li>
+                            <li>Можно использовать устаревшие HTML-атрибуты (<code>width, align, valign, bgcolor</code>
+                                и др.), даже рекомендуется, поскольку это облегчает визуальную структуризацию.
+                            </li>
+                            <li>Помимо базового списка тегов, таких как &lt;<code>h1&gt;-&lt;h6&gt;, &lt;p&gt;, &lt;span&gt;,
+                                &lt;div&gt;, &lt;a&gt;, &lt;img&gt;</code>, возможно использовать другие теги.
+                                Поддерживаемые теги можно посмотреть на <a href="https://www.caniemail.com/"
+                                                                           class="external-link" rel="nofollow"><span>caniemail</span></a>.
+                            </li>
+                            <li>У таблиц не поддерживается внешний отступ (<code>margin)</code>. Если вам необходимо
+                                использовать отступы от блока с таблицей, рекомендуется создавать дополнительный блок
+                                обертку в виде таблицы, где вы можете указать размер внутренних отступов
+                                (<code>padding</code>) для ячеек таблицы. Для элементов
+                                &lt;<code>h1&gt;-&lt;h6&gt;</code> и <code>&lt;p&gt;</code>
+                                поддерживается <code>margin.</code>
+                            </li>
+                            <li>В целях безопасности отсутствуют скрипты. Однако можно использовать <a
+                                    href="https://amp.dev/about/email.html" class="external-link" rel="nofollow">фреймворк
+                                <span class="inline-comment-marker"
+                                      data-ref="978ec6b1-21dc-4abc-bbba-c8bb69fdedeb">AMP</span></a> для встраивания
+                                интерактивных элементов.
+                            </li>
+                            <li>Вставка видео недоступна. Вместо этого рекомендуется встраивать видео в виде изображения
+                                с ссылкой.
+                            </li>
+                            <li>
+                                <p class="mb-2 whitespace-pre-wrap">Поддерживаются только форматы JPG и PNG, хотя GIF
+                                    также возможен, но стоит быть осторожным, так как некоторые почтовые клиенты не
+                                    поддерживают анимированные GIF изображения весом более 5 МБ.
+                                </p>
+                            </li>
+                            <li>
+                                <p class="mb-2 whitespace-pre-wrap">Поддержка кастомных шрифтов ограничена, поэтому
+                                    оунеру следует напомнить, что в большинстве случаев текст будет отображаться
+                                    веб-безопасным шрифтом.
+                                </p>
+                            </li>
+                            <li>Поддержка кастомизации темной темы ограничена, плохая поддержка почтовыми клиентами.
+                            </li>
+                            <li><span>Всем ссылкам рекомендуется добавлять <code>target=&quot;_blank&quot; rel=&quot;nofollow noopener&quot;</code></span>.
+                            </li>
+                            <li>Если некоторые почтовые клиенты автоматически превращают телефоны в ссылки, хотя они
+                                должны быть просто текстом согласно дизайну, можно применить следующий подход: обернуть
+                                номер телефона в явную ссылку, но стилизовать её так, чтобы она выглядела как обычный
+                                текст.
+                            </li>
+                        </ul>
+                        <h2 id="id-Спецификаверсткиemailрассылок-СпецификациятабличнойверсткивOutlook">Спецификация
+                            табличной верстки в Outlook
+                        </h2>
+                        <ul>
+                            <li>Пробелы в HTML-коде имеют значение - &quot;висящие&quot; пробелы между тегами могут
+                                привести к появлению различных ошибок, таких как пустые строки или нарушения сетки. Эти
+                                проблемы можно исправить, установив значения <code>font-size </code>и
+                                <code>line-height</code> на <code>0</code> для элементов <code>&lt;table&gt;, &lt;tr&gt;,
+                                    &lt;td&gt;</code>.
+                            </li>
+                            <li>Табличные атрибуты типа <code>colspan </code>и <code>rowspan</code> следует использовать
+                                осторожно.
+                            </li>
+                            <li>Для закругленных уголков следует учитывать, что Outlook не поддерживает свойство <code>border-radius</code>.
+                                Для создания кнопок с закругленными уголками в Outlook может потребоваться использование
+                                Conditional-padding или VML-based методов. В случае необходимости создания таблицы с
+                                круглыми уголками, рекомендуется предложить оунеру отказаться от них в Outlook, так как
+                                реализация данного эффекта может вызвать сложности и привести к проблемам в отображении.
+                            </li>
+                            <li>Использование rgba и opacity может быть ограничено, поэтому рекомендуется выбирать цвета
+                                без прозрачности. Плагины для браузера, типа пипетки, могут помочь подобрать аналогичные
+                                цвета без применения прозрачности.
+                            </li>
+                            <li>Для имитации свойства <code>background-image</code> в Outlook может потребоваться
+                                использование метода VML.
+                            </li>
+                            <li>Важно уделить особое внимание отображению в Outlook при высоком DPI. При использовании
+                                относительных размеров для задания ширины таблицы или высоты ячеек в атрибуте,
+                                рекомендуется дублировать эти значения также в атрибуте <code>style=&quot;&quot;</code>.
+                            </li>
+                            <li>
+                                <p class="mb-2 whitespace-pre-wrap">Microsoft Outlook использует собственный движок для
+                                    отображения писем, что приводит к ограниченной поддержке CSS-свойств в сравнении с
+                                    браузерами и другими почтовыми клиентами. Он также поддерживает язык разметки VML.
+                                    Недостатком VML является необходимость указывать точные размеры блоков, что может
+                                    создать сложности в верстке.
+                                </p>
+                                <p class="mb-2 whitespace-pre-wrap">Проблемы с отображением в Outlook связаны не только
+                                    с ограниченной поддержкой CSS, но и с уникальным подходом к сетке и собственными
+                                    багами. В Outlook существуют два редких бага, признанных Microsoft, но не
+                                    исправленных. Первый - точка светлого/темного цвета в одном пикселе может появиться
+                                    в углу таблицы или ячейки. Второй - светлая/темная линия, появляющаяся на границе
+                                    таблицы или ячейки. Причины этих багов неизвестны и могут проявляться случайным
+                                    образом у разных пользователей.
+                                </p>
+                            </li>
+                        </ul>
+                        <h2 id="id-Спецификаверсткиemailрассылок-Полезныессылки">Полезные ссылки</h2>
+                        <ul>
+                            <li><span><a href="https://www.caniemail.com/" class="external-link" rel="nofollow">caniemail</a></span>
+                            </li>
+                            <li><span><a href="https://templates.mailchimp.com/development/" class="external-link"
+                                         rel="nofollow">Сборник статей о верстке</a></span></li>
+                            <li><span><a href="https://www.litmus.com/blog" class="external-link" rel="nofollow">Блог Литмуса</a></span>
+                            </li>
+                            <li><span><a href="https://www.hteumeuleu.com/blog/" class="external-link" rel="nofollow">Блог Rémi Parmentier</a><br/></span>
+                            </li>
+                            <li><span><a href="https://stackoverflow.design/email/guidelines/getting-started/"
+                                         class="external-link"
+                                         rel="nofollow">Подборка статей от StackOverflow</a></span></li>
+                            <li><span><a href="https://github.com/TedGoas/Cerberus/" class="external-link"
+                                         rel="nofollow">Набор шаблонов</a></span></li>
+                            <li><span><a href="https://www.hteumeuleu.com/2020/fonts-in-emails/" class="external-link"
+                                         rel="nofollow">Про шрифты</a></span></li>
+                            <li><span><a href="https://www.hteumeuleu.com/2021/background-properties-in-vml/"
+                                         class="external-link" rel="nofollow">Про background в VML</a>.</span></li>
+                            <li><span><a href="https://buttons.cm/" class="external-link" rel="nofollow">Про создание кнопок в VML</a><br/></span>
+                            </li>
+                            <li>
+                                <a href="https://email2go.io/blog/solving-outlook-high-dpi-scaling-issues-in-html-email-templates"
+                                   class="external-link" rel="nofollow">Правим баг с высоким DPI в Outlook</a>
+                            </li>
+                        </ul>
+                        <p><br/></p>
+                    </div>
+                    <div id="labels-section" class="pageSection group">
+                        <div class="labels-section-content content-column" entityid="412058224" entitytype="page">
+                            <div class="labels-content">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="sidebar-container">
+                </div>
+                <!-- \#sidebar-container -->
+            </main>
+            <!-- \#main -->
+        </div>
+    </div>
+    <!-- \#full-height-container -->
+</div>
+<!-- \#page -->
+<span style="display:none;" id="confluence-server-performance">{"serverDuration": 81, "requestCorrelationId": "0dbdb223412aa6ec"}</span>
+</body>
+</html>
